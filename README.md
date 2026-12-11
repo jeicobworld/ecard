@@ -3,7 +3,7 @@
 Tarjeta de presentación digital en formato móvil, en negro y morado, hecha con **HTML y CSS** puros a partir de mi diseño en Figma.
 
 - Logo personal y foto
-- Código QR a mi GitHub
+- Código QR a mi portafolio
 - Botones a GitHub, LinkedIn y correo
 - Tecnologías: Dart, JavaScript, HTML5 y CSS3
 - 6 proyectos: Portafolio, Alimcheck, AlliPay, Boostrap-css, Catalogo y Apolo B
