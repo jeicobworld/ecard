@@ -1,0 +1,215 @@
+/* ===== Tarjeta digital – Jeicob Beltrán ===== */
+:root {
+  --negro: #000;
+  --lavanda: #E9DBFF;
+  --borde: #B58AF0;
+  --morado-oscuro: #2A0A52;
+  --morado: #5A18A6;
+  --morado-claro: #7A2BD1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0b0b0b;
+  color: #111;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+svg { display: block; }
+
+/* Pantalla del teléfono */
+.pantalla {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  background: var(--negro);
+  padding: 24px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* En escritorio se ve dentro de un marco de teléfono */
+@media (min-width: 520px) {
+  body { align-items: center; padding: 32px 0; }
+  .pantalla {
+    min-height: 844px;
+    border-radius: 44px;
+    border: 3px solid #2b2b2b;
+    box-shadow: 0 0 0 9px #111, 0 0 0 11px #333, 0 0 70px rgba(122, 43, 209, .25);
+  }
+}
+
+/* ===== Logo + foto ===== */
+.cabecera {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  align-items: center;
+}
+.logo { width: 100%; height: auto; }
+.foto {
+  width: 100%;
+  height: auto;
+  border-bottom-left-radius: 22px;
+  align-self: end;
+}
+
+/* ===== QR + redes ===== */
+.contacto {
+  display: flex;
+  align-items: center;
+}
+.qr {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 116px;
+  height: 116px;
+  background: #fff;
+  padding: 6px;
+  transition: transform .2s;
+}
+.qr img { width: 100%; height: 100%; object-fit: contain; }
+.qr:hover { transform: scale(1.04); }
+
+.redes {
+  flex: 1;
+  height: 86px;
+  margin-left: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 0 14px 14px 0;
+  border: 1px solid var(--borde);
+  background: linear-gradient(90deg, var(--morado-claro), var(--morado-oscuro));
+}
+
+.circulo {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lavanda);
+  color: #000;
+  transition: transform .2s, box-shadow .2s;
+}
+.circulo svg { width: 26px; height: 26px; }
+.circulo:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 14px rgba(233, 219, 255, .6);
+}
+
+/* ===== Tecnologías ===== */
+.tecnologias {
+  padding: 8px 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: linear-gradient(90deg, var(--morado-oscuro), var(--morado-claro));
+}
+.etiqueta {
+  display: inline-block;
+  min-width: 100px;
+  padding: 3px 12px;
+  margin-left: 6px;
+  border-radius: 8px;
+  background: var(--lavanda);
+  font-size: 12px;
+}
+.iconos {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 12px;
+}
+.iconos li { color: var(--lavanda); transition: transform .2s; }
+.iconos li:hover { transform: scale(1.12); }
+.iconos svg { width: 40px; height: 40px; }
+.circulo-sm {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lavanda);
+  color: #000;
+}
+.iconos .circulo-sm svg { width: 22px; height: 22px; }
+
+/* ===== Proyectos ===== */
+.proyectos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 10px;
+  margin-top: 8px;
+}
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: linear-gradient(135deg, var(--morado), var(--morado-claro) 60%, var(--morado));
+  transition: transform .2s, box-shadow .2s;
+}
+.proyecto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(122, 43, 209, .45);
+}
+
+.num {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lavanda);
+  font-size: 18px;
+}
+
+.nombre {
+  padding: 3px 9px;
+  border-radius: 9px;
+  background: var(--lavanda);
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tech {
+  position: relative;
+  flex: 1;
+  min-height: 64px;
+  padding: 8px 6px 30px;
+  border-radius: 10px;
+  background: var(--lavanda);
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  word-break: break-word;
+}
+.tech a {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  transition: transform .2s;
+}
+.tech a svg { width: 26px; height: 26px; }
+.tech a:hover { transform: scale(1.15); }
+
+/* Pantallas muy pequeñas */
+@media (max-width: 350px) {
+  .qr { width: 96px; height: 96px; }
+  .circulo { width: 42px; height: 42px; }
+  .proyectos { gap: 16px 6px; }
+  .tech { font-size: 10px; }
+}
